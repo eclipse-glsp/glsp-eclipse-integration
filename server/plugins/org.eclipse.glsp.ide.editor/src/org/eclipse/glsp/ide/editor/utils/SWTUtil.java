@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2023-2024 EclipseSource and others.
+ * Copyright (c) 2023-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -22,7 +22,6 @@ import org.eclipse.swt.SWT;
 import org.eclipse.swt.browser.Browser;
 import org.eclipse.swt.widgets.Control;
 
-@SuppressWarnings("removal")
 public final class SWTUtil {
    private SWTUtil() {}
 
@@ -50,8 +49,9 @@ public final class SWTUtil {
       return hasAllStyles(control, styles) ? Optional.of(control) : Optional.empty();
    }
 
+   // Checks the browser type instead of SWT.CHROMIUM, which SWT 4.41 removed along with the Chromium browser.
    public static boolean isChromium(final Browser browser) {
-      return SWTUtil.hasStyle(browser, SWT.CHROMIUM);
+      return browser != null && "chromium".equals(browser.getBrowserType());
    }
 
    public static boolean isEdge(final Browser browser) {
@@ -59,6 +59,6 @@ public final class SWTUtil {
    }
 
    public static boolean isChromiumOrEdge(final Browser browser) {
-      return SWTUtil.hasAnyStyle(browser, SWT.CHROMIUM, SWT.EDGE);
+      return isChromium(browser) || isEdge(browser);
    }
 }

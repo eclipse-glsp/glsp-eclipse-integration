@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2020-2024 EclipseSource and others.
+ * Copyright (c) 2020-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -22,11 +22,16 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.appender.ConsoleAppender;
-import org.apache.logging.log4j.core.config.Configurator;
+import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.config.builder.api.AppenderComponentBuilder;
 import org.apache.logging.log4j.core.config.builder.api.ConfigurationBuilder;
 import org.apache.logging.log4j.core.config.builder.api.ConfigurationBuilderFactory;
@@ -36,7 +41,6 @@ import org.apache.logging.log4j.core.config.builder.impl.BuiltConfiguration;
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.glsp.ide.editor.internal.utils.SystemUtils;
 import org.eclipse.glsp.server.di.ServerModule;
-import org.eclipse.glsp.server.utils.LaunchUtil;
 import org.eclipse.glsp.server.websocket.GLSPConfigurator;
 import org.eclipse.jetty.ee10.servlet.DefaultServlet;
 import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
@@ -46,6 +50,10 @@ import org.eclipse.jetty.server.AllowedResourceAliasChecker;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.util.resource.PathResourceFactory;
+import org.osgi.framework.Bundle;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.FrameworkUtil;
+import org.osgi.framework.wiring.BundleWiring;
 
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -57,6 +65,7 @@ import jakarta.websocket.server.ServerContainer;
 import jakarta.websocket.server.ServerEndpointConfig;
 
 public abstract class GLSPServerManager {
+   protected static final String GLSP_BUNDLE_PREFIX = "org.eclipse.glsp.";
 
    protected Server server;
    protected ServerContainer container;
@@ -164,10 +173,56 @@ public abstract class GLSPServerManager {
     */
    public int getLocalPort() { return this.localPort; }
 
+   /**
+    * Configures console logging at the given level for all GLSP bundles.
+    *
+    * @param level the log level
+    * @see #configureLogger(Level, Bundle...)
+    */
    public static void configureLogger(final Level level) {
+      configureLogger(level, new Bundle[0]);
+   }
 
-      LaunchUtil.configureLogger(true, level);
+   /**
+    * Configures console logging at the given level for all GLSP bundles ({@code org.eclipse.glsp.*}) and the given
+    * additional bundles, e.g. the bundles that contain the server code of a diagram language.
+    * <p>
+    * In OSGi, log4j-core keeps a separate logger context per bundle, so reconfiguring only the caller's context would
+    * leave the loggers of all other bundles at log4j's default error level.
+    * </p>
+    *
+    * @param level             the log level
+    * @param additionalBundles further bundles whose loggers should use this configuration
+    */
+   public static void configureLogger(final Level level, final Bundle... additionalBundles) {
+      Set<Bundle> bundles = new LinkedHashSet<>(Arrays.asList(additionalBundles));
+      Bundle editorBundle = FrameworkUtil.getBundle(GLSPServerManager.class);
+      BundleContext bundleContext = editorBundle != null ? editorBundle.getBundleContext() : null;
+      if (bundleContext != null) {
+         Arrays.stream(bundleContext.getBundles())
+            .filter(bundle -> bundle.getSymbolicName() != null && bundle.getSymbolicName().startsWith(GLSP_BUNDLE_PREFIX))
+            .forEach(bundles::add);
+      }
 
+      // Outside of OSGi this resolves to the single shared logger context
+      Set<ClassLoader> classLoaders = new LinkedHashSet<>();
+      classLoaders.add(GLSPServerManager.class.getClassLoader());
+      bundles.stream()
+         .map(bundle -> bundle.adapt(BundleWiring.class))
+         .filter(Objects::nonNull)
+         .map(BundleWiring::getClassLoader)
+         .filter(Objects::nonNull)
+         .forEach(classLoaders::add);
+
+      classLoaders.stream()
+         .map(classLoader -> LogManager.getContext(classLoader, false))
+         .filter(LoggerContext.class::isInstance)
+         .map(LoggerContext.class::cast)
+         .distinct()
+         .forEach(loggerContext -> loggerContext.reconfigure(createLoggingConfiguration(level)));
+   }
+
+   protected static Configuration createLoggingConfiguration(final Level level) {
       ConfigurationBuilder<BuiltConfiguration> builder = ConfigurationBuilderFactory.newConfigurationBuilder();
 
       // Configure new root logger
@@ -184,8 +239,7 @@ public abstract class GLSPServerManager {
       builder.add(consoleAppender);
       rootLogger.add(builder.newAppenderRef("ConsoleLogger"));
 
-      // Add root logger and reconfigure to use created configuration
       builder.add(rootLogger);
-      Configurator.reconfigure(builder.build());
+      return builder.build();
    }
 }

@@ -8,7 +8,7 @@
     "check:all": "pnpm build && pnpm lint && pnpm format:check && pnpm headers:check",
     "clean": "pnpm -r run clean",
     "compile": "tsc -b",
-    "copy:client": "copyfiles -f ./examples/workflow-webapp/app/* ../server/example/org.eclipse.glsp.ide.workflow.editor/diagram",
+    "copy:client": "node -e \"require('fs').cpSync('examples/workflow-webapp/app', '../server/example/org.eclipse.glsp.ide.workflow.editor/diagram', { recursive: true })\"",
     "fix:all": "pnpm lint:fix && pnpm format && pnpm headers:fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -25,10 +25,9 @@
     "watch": "concurrently --kill-others -n tsc,webapp -c red,yellow \"tsc -b -w --preserveWatchOutput\" \"pnpm -s app watch\""
   },
   "devDependencies": {
-    "@eclipse-glsp/dev": "2.9.0-next.4",
+    "@eclipse-glsp/dev": "2.9.0-next.25",
     "@types/node": "24.x",
-    "concurrently": "^9.2.1",
-    "copyfiles": "^2.4.1",
+    "concurrently": "^9.2.5",
     "typescript": "^7.0.2"
   },
   "engines": {

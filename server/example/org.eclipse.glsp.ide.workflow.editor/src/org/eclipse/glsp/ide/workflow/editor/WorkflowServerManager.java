@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2020-2023 EclipseSource and others.
+ * Copyright (c) 2020-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -17,6 +17,7 @@ package org.eclipse.glsp.ide.workflow.editor;
 
 import java.net.URL;
 
+import org.apache.logging.log4j.Level;
 import org.eclipse.elk.alg.layered.options.LayeredMetaDataProvider;
 import org.eclipse.glsp.ide.editor.GLSPServerManager;
 import org.eclipse.glsp.ide.editor.di.IdeServerModule;
@@ -38,6 +39,7 @@ public class WorkflowServerManager extends GLSPServerManager {
    @Override
    protected void preConfigure() {
       ElkLayoutEngine.initialize(new LayeredMetaDataProvider());
+      configureLogger(Level.DEBUG);
    }
 
    @Override
