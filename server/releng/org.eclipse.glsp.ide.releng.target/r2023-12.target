@@ -3,7 +3,7 @@
 <!-- generated with https://github.com/eclipse-cbi/targetplatform-dsl -->
 <target name="2023-12 - Minimal" sequenceNumber="1768798134">
   <locations>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
       <unit id="org.eclipse.platform.feature.group" version="4.30.0.v20231201-0512"/>
       <unit id="org.eclipse.emf.sdk.feature.group" version="2.36.0.v20231107-0612"/>
       <unit id="org.eclipse.emf.transaction.feature.group" version="1.13.0.202208110935"/>
@@ -15,19 +15,25 @@
       <unit id="com.ibm.icu" version="74.1.0"/>
       <repository location="http://download.eclipse.org/releases/2023-12"/>
     </location>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
-      <unit id="org.eclipse.jetty.ee10.websocket.jakarta.server" version="12.1.4"/>
-      <unit id="org.eclipse.jetty.ee10.websocket.server" version="12.1.4"/>
-      <unit id="org.eclipse.jetty.websocket.api" version="12.1.4"/>
-      <repository location="https://download.eclipse.org/tools/orbit/simrel/maven-jetty/release/12.1.4"/>
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
+      <unit id="org.eclipse.jetty.ee10.websocket.jakarta.server" version="12.1.15"/>
+      <unit id="org.eclipse.jetty.ee10.websocket.server" version="12.1.15"/>
+      <unit id="org.eclipse.jetty.websocket.api" version="12.1.15"/>
+      <repository location="https://download.eclipse.org/tools/orbit/simrel/maven-jetty/release/12.1.15"/>
     </location>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
       <unit id="jakarta.websocket-api" version="2.2.0"/>
       <unit id="jakarta.inject.jakarta.inject-api" version="2.0.1"/>
       <unit id="jakarta.servlet-api" version="6.1.0"/>
       <repository location="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2024-12"/>
     </location>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
+      <unit id="org.apache.logging.log4j.api" version="2.26.1"/>
+      <unit id="org.apache.logging.log4j.core" version="2.26.1"/>
+      <unit id="org.apache.logging.log4j.slf4j2.impl" version="2.26.1"/>
+      <repository location="https://download.eclipse.org/tools/orbit/simrel/maven-osgi/release/4.41.0"/>
+    </location>
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
       <unit id="org.eclipse.glsp.feature.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.glsp.feature.source.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.glsp.server.websocket" version="0.0.0"/>
@@ -35,7 +41,7 @@
       <unit id="org.eclipse.glsp.example.workflow" version="0.0.0"/>
       <repository location="https://download.eclipse.org/glsp/server/p2/nightly/2.9/"/>
     </location>
-    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
+    <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" followRepositoryReferences="false" type="InstallableUnit">
       <unit id="org.eclipse.elk.core" version="0.11.0"/>
       <unit id="org.eclipse.elk.graph" version="0.11.0"/>
       <unit id="org.eclipse.elk.graph.text" version="0.11.0"/>

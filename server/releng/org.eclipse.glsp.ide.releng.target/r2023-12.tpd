@@ -1,4 +1,4 @@
-target "2023-12 - Minimal" with source requirements
+target "2023-12 - Minimal" with source requirements ignoreRepositoryReferences
 
 location "http://download.eclipse.org/releases/2023-12" {
 	org.eclipse.platform.feature.group
@@ -12,7 +12,7 @@ location "http://download.eclipse.org/releases/2023-12" {
 	com.ibm.icu [74.1.0,74.1.0]
 }
 
-location "https://download.eclipse.org/tools/orbit/simrel/maven-jetty/release/12.1.4" {
+location "https://download.eclipse.org/tools/orbit/simrel/maven-jetty/release/12.1.15" {
 	org.eclipse.jetty.ee10.websocket.jakarta.server
 	org.eclipse.jetty.ee10.websocket.server
 	org.eclipse.jetty.websocket.api	
@@ -22,6 +22,13 @@ location "https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2024
 	jakarta.websocket-api [2.1.0,3.0.0)
 	jakarta.inject.jakarta.inject-api [2.0.1,3.0.0)
 	jakarta.servlet-api [6.1.0,7.0.0)
+}
+
+// One consistent log4j set; maven-osgi instead of the full Orbit keeps newer Lucene out of the planner pool
+location "https://download.eclipse.org/tools/orbit/simrel/maven-osgi/release/4.41.0" {
+	org.apache.logging.log4j.api [2.26.1,3.0.0)
+	org.apache.logging.log4j.core [2.26.1,3.0.0)
+	org.apache.logging.log4j.slf4j2.impl [2.26.1,3.0.0)
 }
 
 location "https://download.eclipse.org/glsp/server/p2/nightly/2.9/"{
