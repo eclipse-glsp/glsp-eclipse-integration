@@ -55,7 +55,9 @@ public class ExternalBrowserDebugHandler extends IdeActionHandler {
          try {
             Desktop.getDesktop().browse(new URI(url));
          } catch (final IOException | URISyntaxException e) {
-            LOG.error("Could not open url in external browser. Url: " + redactConnectionToken(url), e);
+            // Exception messages can contain the original URL, so do not log the throwable.
+            LOG.error("Could not open url in external browser. Url: " + redactConnectionToken(url)
+               + ". Cause: " + e.getClass().getSimpleName());
          }
       } else {
          LOG.error("Could not open url in external browser. Desktop is not supported.");
