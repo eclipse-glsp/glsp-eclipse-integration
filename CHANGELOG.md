@@ -1,6 +1,6 @@
 # Eclipse GLSP Eclipse Integration Changelog
 
-<!-- changelog-generated-up-to: 9672018d64cc463108f5185f54c8df6a3afa7968 -->
+<!-- changelog-generated-up-to: 95b63176ef58ba8b37d9907f5c81d9af462d89e2 -->
 
 ## v2.9.0 - active
 
@@ -17,6 +17,9 @@
 - [deps] Update Jetty to 12.1.15 and log4j to 2.26.1, both taken from Orbit, use the r2026-09 target by default and support Eclipse 4.41 [#155](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/155)
     - `org.eclipse.glsp.ide.editor` now requires the `org.apache.logging.log4j.slf4j2.impl` bundle, and the GLSP server p2 repository no longer provides `log4j-to-slf4j` and `log4j-1.2-api`
     - Take `org.apache.logging.log4j.api`, `org.apache.logging.log4j.core` and `org.apache.logging.log4j.slf4j2.impl` from Orbit in your target platform (for 2023-12, from the Orbit `maven-osgi` repository)
+- [websocket] Only accept diagram connections from pages served by the IDE server of `GLSPServerManager` and require a per-session connection token [#158](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/158)
+    - `GLSPDiagramComposite` passes the token to the diagram page as the `token` URL parameter; custom diagram pages have to append it as the `token` query parameter of their WebSocket URL, as the workflow webapp does
+    - Pages served from another origin or port can no longer connect; override `GLSPServerManager.createConfigurator` to change this policy
 
 ## [v2.8.0 - 31/08/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.8.0)
 
