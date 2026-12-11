@@ -1,54 +1,73 @@
-name: CI (Client)
+name: CI
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-# Deactivated on the javax maintenance branch: the steps below are still yarn-based while the
-# branch has moved to pnpm. This branch is built and verified manually, so the workflow is kept
-# for reference but only runs when dispatched explicitly.
 on:
   workflow_dispatch:
+  push:
+    branches: [javax]
+    paths-ignore:
+      - '**/*.md'
+      - 'LICENSE'
+      - '**/.vscode/**'
+  pull_request:
+    branches: [javax]
+    paths-ignore:
+      - '**/*.md'
+      - 'LICENSE'
+      - '**/.vscode/**'
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Build
-    timeout-minutes: 60
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
-        with:
-          node-version: 22.x
-      - name: Build
-        working-directory: ./client
-        run: yarn install
-      - name: Check for uncommitted changes in yarn.lock
-        run: |
-          if git diff --name-only | grep -q "^client/yarn.lock"; then
-            echo "::error::The yarn.lock file has uncommitted changes!"
-            exit 1
-          fi
   lint:
-    name: Lint
-    timeout-minutes: 60
-    runs-on: ubuntu-22.04
+    name: Lint (Client)
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
-          node-version: 22.x
-      - name: Install
+          package_json_file: client/package.json
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24.x
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      - name: Lint
+        working-directory: ./client
+        run: pnpm lint
+
+  build:
+    name: Build & Checkstyle
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: client/package.json
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24.x
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      # the javax branch pins Tycho 2.7.5, which does not know the JavaSE-21 execution environment
+      - name: Set up JDK
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      # the workflow example bundle ships the webapp from 'client' in its 'diagram' folder
+      - name: Build client
         working-directory: ./client
         run: |
-          yarn install
-      - name: Create eslint json report
-        working-directory: ./client
-        run: |
-          yarn lint:ci
-      - name: Create summary
-        if: always()
-        working-directory: ./client
-        run: |
-          npm_config_yes=true npx github:10up/eslint-json-to-md#82ff16b --path ./eslint_report.json --output ./eslint_report.md
-          cat eslint_report.md >> $GITHUB_STEP_SUMMARY
- 
+          pnpm build
+          pnpm copy:client
+      - name: Build server
+        working-directory: ./server
+        run: mvn clean verify -B
