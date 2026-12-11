@@ -31,7 +31,7 @@ location "https://download.eclipse.org/tools/orbit/simrel/maven-osgi/release/4.4
 	org.apache.logging.log4j.slf4j2.impl [2.26.1,3.0.0)
 }
 
-location "https://download.eclipse.org/glsp/server/p2/releases/2.9.0"{
+location "https://download.eclipse.org/glsp/server/p2/nightly/2.10/"{
 	org.eclipse.glsp.feature.feature.group lazy
 	org.eclipse.glsp.feature.source.feature.group lazy
 	org.eclipse.glsp.server.websocket lazy
