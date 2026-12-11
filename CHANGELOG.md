@@ -1,10 +1,22 @@
 # Eclipse GLSP Eclipse Integration Changelog
 
+<!-- changelog-generated-up-to: 9672018d64cc463108f5185f54c8df6a3afa7968 -->
+
 ## v2.9.0 - active
 
 ### Changes
 
+- [server] Fix the missing GLSP server logs in the IDE: `GLSPServerManager.configureLogger` now configures the logger context of every GLSP bundle [#155](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/155)
+- [editor] Fix `onceModelInitialized()` never completing in `IdeActionDispatcher` [#153](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/153)
+- [editor] Fix `MessageAction` details showing up as `Optional[...]` in the error log and dialog, and map `FATAL` messages to `IStatus.ERROR` instead of `CANCEL` [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+- [editor] Return an empty `Optional` from `GLSPEditorRegistry.getGLSPServerManager` for an unknown editor id instead of throwing a `NullPointerException` [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+- [editor] Fix unencoded query parameter keys and a duplicate `/` in the editor URL [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+
 ### Potentially Breaking Changes
+
+- [deps] Update Jetty to 12.1.15 and log4j to 2.26.1, both taken from Orbit, use the r2026-09 target by default and support Eclipse 4.41 [#155](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/155)
+    - `org.eclipse.glsp.ide.editor` now requires the `org.apache.logging.log4j.slf4j2.impl` bundle, and the GLSP server p2 repository no longer provides `log4j-to-slf4j` and `log4j-1.2-api`
+    - Take `org.apache.logging.log4j.api`, `org.apache.logging.log4j.core` and `org.apache.logging.log4j.slf4j2.impl` from Orbit in your target platform (for 2023-12, from the Orbit `maven-osgi` repository)
 
 ## [v2.8.0 - 31/08/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.8.0)
 
