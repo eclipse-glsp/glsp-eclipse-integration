@@ -17,6 +17,7 @@ package org.eclipse.glsp.ide.editor;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -25,7 +26,9 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -41,7 +44,9 @@ import org.apache.logging.log4j.core.config.builder.impl.BuiltConfiguration;
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.glsp.ide.editor.internal.utils.SystemUtils;
 import org.eclipse.glsp.server.di.ServerModule;
+import org.eclipse.glsp.server.websocket.ConnectionTokenProvider;
 import org.eclipse.glsp.server.websocket.GLSPConfigurator;
+import org.eclipse.glsp.server.websocket.GLSPServerEndpoint;
 import org.eclipse.jetty.ee10.servlet.DefaultServlet;
 import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
 import org.eclipse.jetty.ee10.servlet.ServletHolder;
@@ -70,7 +75,8 @@ public abstract class GLSPServerManager {
    protected Server server;
    protected ServerContainer container;
    protected Injector injector;
-   protected int localPort;
+   protected volatile int localPort;
+   protected final String connectionToken = UUID.randomUUID().toString();
 
    public synchronized void start() throws Exception {
       if (server == null || !server.isRunning()) {
@@ -123,10 +129,37 @@ public abstract class GLSPServerManager {
          ServerEndpointConfig.Builder builder = ServerEndpointConfig.Builder.create(DiagramWebsocketEndpoint.class,
             "/" + getGlspId());
          Injector injector = createInjector();
-         builder.configurator(new GLSPConfigurator(() -> injector));
+         builder.configurator(createConfigurator(injector));
          wsContainer.addEndpoint(builder.build());
          wsContainer.setDefaultMaxSessionIdleTimeout(-1);
       });
+   }
+
+   /**
+    * Creates the configurator of the diagram WebSocket endpoint. It only accepts upgrades from pages served by this
+    * server, i.e. from a loopback origin on {@link #getLocalPort()}, which rules out every other origin including other
+    * ports on localhost. Requests without an origin are rejected, as diagram pages always run in a browser. It also
+    * hands each endpoint the {@link #getConnectionToken() connection token}. Overriding this method without calling
+    * <code>super</code> drops both checks.
+    */
+   protected GLSPConfigurator createConfigurator(final Injector injector) {
+      return new GLSPConfigurator(() -> injector) {
+         @Override
+         public boolean checkOrigin(final String originHeaderValue) {
+            return originHeaderValue != null && isLoopbackOrigin(originHeaderValue)
+               && URI.create(originHeaderValue).getPort() == getLocalPort();
+         }
+
+         @Override
+         public <T> T getEndpointInstance(final Class<T> endpointClass) throws InstantiationException {
+            T endpoint = super.getEndpointInstance(endpointClass);
+            // Set on the endpoint, not bound in the overridable createInjector(), so an override cannot drop the token
+            if (endpoint instanceof GLSPServerEndpoint glspEndpoint) {
+               glspEndpoint.setConnectionTokenProvider(GLSPServerManager.this::getConnectionToken);
+            }
+            return endpoint;
+         }
+      };
    }
 
    protected abstract ServerModule configureServerModule();
@@ -141,6 +174,18 @@ public abstract class GLSPServerManager {
       configureAdditionalModules().forEach(modules::add);
       return Guice.createInjector(modules);
    }
+
+   /**
+    * The connection token that clients have to pass as the
+    * {@value org.eclipse.glsp.server.websocket.GLSPServerEndpoint#CONNECTION_TOKEN_PARAMETER} query parameter of the
+    * WebSocket URL (see {@link ConnectionTokenProvider}). Defaults to a random value per server, which only the diagram
+    * pages served by this server receive via the <code>token</code> URL parameter. Return an empty {@link Optional} to
+    * accept clients without a token.
+    * <p>
+    * Override this method to change the token. Binding a {@link ConnectionTokenProvider} in the injector has no effect,
+    * as {@link #createConfigurator(Injector)} sets this token on every endpoint.
+    */
+   public Optional<String> getConnectionToken() { return Optional.of(connectionToken); }
 
    protected String resolveResourceBase() throws IOException {
       String resourceBase = FileLocator.resolve(getResourceURL()).getFile();

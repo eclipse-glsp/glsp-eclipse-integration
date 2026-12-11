@@ -64,6 +64,7 @@ import org.eclipse.glsp.server.model.GModelState;
 import org.eclipse.glsp.server.session.ClientSessionManager;
 import org.eclipse.glsp.server.types.EditorContext;
 import org.eclipse.glsp.server.types.GLSPServerException;
+import org.eclipse.glsp.server.websocket.GLSPServerEndpoint;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jface.action.IAction;
 import org.eclipse.jface.viewers.ISelection;
@@ -93,6 +94,10 @@ public class GLSPDiagramComposite implements IGotoMarker, ISelectionProvider {
     * is a {@link String}.
     */
    public static final String GLSP_CLIENT_ID = "GLSP_CLIENT_ID";
+   /**
+    * Identifies this IDE as the GLSP client application. It is not secret and authenticates nothing, see
+    * {@link org.eclipse.glsp.ide.editor.GLSPServerManager#getConnectionToken()}.
+    */
    public static final String APPLICATION_ID = UUID.randomUUID().toString();
    protected static final Logger LOGGER = LogManager.getLogger(GLSPDiagramComposite.class);
    protected static final String GLSP_CONTEXT_MENU_ID = "context-menu";
@@ -353,6 +358,8 @@ public class GLSPDiagramComposite implements IGotoMarker, ISelectionProvider {
          queryParams.put("port", "" + manager.getLocalPort());
          queryParams.put("widget", getWidgetId());
          queryParams.put("application", APPLICATION_ID);
+         manager.getConnectionToken()
+            .ifPresent(token -> queryParams.put(GLSPServerEndpoint.CONNECTION_TOKEN_PARAMETER, token));
          return createBrowserUrl(connector.getHost(), manager.getLocalPort(), getBaseUrl(), queryParams);
       }
 

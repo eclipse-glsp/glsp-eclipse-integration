@@ -26,7 +26,12 @@ import org.apache.logging.log4j.Logger;
 import org.eclipse.e4.core.contexts.IEclipseContext;
 import org.eclipse.glsp.ide.editor.ui.GLSPDiagramComposite;
 import org.eclipse.glsp.ide.editor.ui.GLSPIdeEditorPlugin;
+import org.eclipse.glsp.server.websocket.GLSPServerEndpoint;
 
+/**
+ * Opens the diagram of the active editor in the system browser. The URL carries the connection token of the diagram
+ * server, so it grants access to that server for as long as the IDE runs and must be treated as a credential.
+ */
 public class ExternalBrowserDebugHandler extends IdeActionHandler {
    protected static Logger LOG = LogManager.getLogger(ExternalBrowserDebugHandler.class);
 
@@ -50,11 +55,15 @@ public class ExternalBrowserDebugHandler extends IdeActionHandler {
          try {
             Desktop.getDesktop().browse(new URI(url));
          } catch (final IOException | URISyntaxException e) {
-            LOG.error("Could not open url in external browser. Url: " + url, e);
+            LOG.error("Could not open url in external browser. Url: " + redactConnectionToken(url), e);
          }
       } else {
          LOG.error("Could not open url in external browser. Desktop is not supported.");
       }
+   }
+
+   protected static String redactConnectionToken(final String url) {
+      return url.replaceAll("([?&]" + GLSPServerEndpoint.CONNECTION_TOKEN_PARAMETER + "=)[^&#]*", "$1<redacted>");
    }
 
 }

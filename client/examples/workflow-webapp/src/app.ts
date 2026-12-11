@@ -36,7 +36,9 @@ const clientId = urlParameters.client || ApplicationIdProvider.get();
 const widgetId = urlParameters.widget || clientId;
 setWidgetId(widgetId);
 
-const webSocketUrl = `ws://localhost:${port}/${id}`;
+// The server only accepts connections that pass the token it handed to this page.
+const tokenQuery = urlParameters.token ? `?token=${encodeURIComponent(urlParameters.token)}` : '';
+const webSocketUrl = `ws://localhost:${port}/${id}${tokenQuery}`;
 
 let glspClient: GLSPClient;
 let container: Container;

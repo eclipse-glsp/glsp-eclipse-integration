@@ -11,10 +11,10 @@
     "watch:tsc": "tsc -w"
   },
   "dependencies": {
-    "@eclipse-glsp-examples/workflow-glsp": "2.9.0-next.25",
-    "@eclipse-glsp/client": "2.9.0-next.25",
+    "@eclipse-glsp-examples/workflow-glsp": "2.9.0-next.39",
+    "@eclipse-glsp/client": "2.9.0-next.39",
     "@eclipse-glsp/ide": "workspace:*",
-    "@eclipse-glsp/protocol": "2.9.0-next.25",
+    "@eclipse-glsp/protocol": "2.9.0-next.39",
     "inversify": "^6.1.3",
     "vscode-jsonrpc": "8.2.0"
   },
