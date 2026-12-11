@@ -173,8 +173,8 @@ importers:
   .:
     devDependencies:
       '@eclipse-glsp/dev':
-        specifier: 2.9.0-next.39
-        version: 2.9.0-next.39(@types/node@24.19.4)(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)(vite@8.4.0(@types/node@24.19.4))
+        specifier: 2.9.0
+        version: 2.9.0(@types/node@24.19.4)(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)(vite@8.4.0(@types/node@24.19.4))
       '@types/node':
         specifier: 24.x
         version: 24.19.4
@@ -188,17 +188,17 @@ importers:
   examples/workflow-webapp:
     dependencies:
       '@eclipse-glsp-examples/workflow-glsp':
-        specifier: 2.9.0-next.39
-        version: 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: 2.9.0
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/client':
-        specifier: 2.9.0-next.39
-        version: 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: 2.9.0
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/ide':
         specifier: workspace:*
         version: link:../../packages/ide
       '@eclipse-glsp/protocol':
-        specifier: 2.9.0-next.39
-        version: 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: 2.9.0
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       inversify:
         specifier: ^6.1.3
         version: 6.2.2(reflect-metadata@0.2.2)
@@ -219,8 +219,8 @@ importers:
   packages/ide:
     dependencies:
       '@eclipse-glsp/client':
-        specifier: 2.9.0-next.39
-        version: 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        specifier: 2.9.0
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       inversify:
         specifier: ^6.1.3
         version: 6.2.2(reflect-metadata@0.2.2)
@@ -257,45 +257,45 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@eclipse-glsp-examples/workflow-glsp@2.9.0-next.39':
-    resolution: {integrity: sha512-ftXgI7aU9epA08xCn5aEQLLnN08mamTC45OHS535C0KrVrhqVHGa+IpoL4OoCfXJRolTr4P0HZfp9PzLl0jXkA==}
+  '@eclipse-glsp-examples/workflow-glsp@2.9.0':
+    resolution: {integrity: sha512-obD6Di9bDmAje0+LrSj7jISt6HjrdSwPTzTpKPwikoOnQ/whuux9cZjcRw1EhlueYUZQ3SP1Ww9td9YQC15Nbw==}
     peerDependencies:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
 
-  '@eclipse-glsp/cli@2.9.0-next.39':
-    resolution: {integrity: sha512-ekf2nDZC/zvrEPr8dbx0ac2AhoZSs8OIfvgABXSRxqN+9GbkHy5b3V/l+KeXKy0gnLf88tV0cEx3EElhH+djWQ==}
+  '@eclipse-glsp/cli@2.9.0':
+    resolution: {integrity: sha512-HkCefSjaOW1t1l5YCe0QpDRvD66sqGtLp53qbm4CdY1TVLqD/1p3TUsBca2BdRs0WTf8OpEnum7M9S+BDJBvhg==}
     hasBin: true
 
-  '@eclipse-glsp/client@2.9.0-next.39':
-    resolution: {integrity: sha512-MvEdZzJX3ETcXihCgp3jxnuGq2tIHRW8ZIMtIqDVnw4ZdzCYy6Rj/jtlSAF6pxvwZGdR8gLfXXq6acsSv5S77g==}
+  '@eclipse-glsp/client@2.9.0':
+    resolution: {integrity: sha512-J1FtHc7m4FusuLinzv3vXMVY4s558hXQlLfUDKxgYw1Y8/dktv0NIFVwoWLa3174YXKf0rJtDrX6RnWSySvBQA==}
     peerDependencies:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
 
-  '@eclipse-glsp/config-test@2.9.0-next.25':
-    resolution: {integrity: sha512-bs4oYWOXILscRBG0vOOXi5tFgyBRL1k0PE18rIqx3lZSZR2KF3m8Oe3Ed+77bxqcB+iWJVQaptyk6tlOrgqtgQ==}
+  '@eclipse-glsp/config-test@2.9.0':
+    resolution: {integrity: sha512-f92uB7MGUJkeR10jf6U6oPPOaeUhxfvimUT2h7Tb0Ox4CCLBcecutEtXU1VmCRu0FaRRiZNy7D/bFLCXwB6JwA==}
 
-  '@eclipse-glsp/config@2.9.0-next.25':
-    resolution: {integrity: sha512-URpO9DbSwpxyvDWIOMAd0wEYcx9VdruX7FXRttKRXKyZqixEYssSgnGfrG5o72UUXZhNGKtHoViBoS3R7kmUMA==}
+  '@eclipse-glsp/config@2.9.0':
+    resolution: {integrity: sha512-wVxRlhxhioIg79U+anOFYcY7+/I121d/YuybPiJxKbzEXR4typnr789I+Nv2Uk2WVPkLLqAJQZd4+Y7xKkpb+g==}
 
-  '@eclipse-glsp/dev@2.9.0-next.39':
-    resolution: {integrity: sha512-fkUQ62xZJ9Sr/r0SnJvzrsjpnPCk9cUKxp5+xzoEO+h9t/GgjvP8CcP8liOHsoFwFUvi6m6mDuYwULzYybkT5w==}
+  '@eclipse-glsp/dev@2.9.0':
+    resolution: {integrity: sha512-oyhzLc9gb2jRckkdt+ctfwyXhVrRI2ul/7q6p3YouXfrS8z8aj5nl9SaLWuSpkwysVfkGuPC9FsjLlWFl45U5Q==}
 
-  '@eclipse-glsp/oxfmt-config@2.9.0-next.25':
-    resolution: {integrity: sha512-zlLj444CFIEOl4h5ZSm49YV46DVeWXwvShf7nlojWgcHS0UM3rlyuvyBYiPXh0nj9EaAAzpKZXnITP1DmRGXLA==}
+  '@eclipse-glsp/oxfmt-config@2.9.0':
+    resolution: {integrity: sha512-c7yKPuGkbujI7QoyGyyvNCwrAyhoI/i+3/bqZD4y8mEFPfpSr/I88EaPcaIirR/qNPB1cnK3UMf8SBmxVwrcOA==}
     peerDependencies:
       oxfmt: '>=0.67.0'
 
-  '@eclipse-glsp/oxlint-config@2.9.0-next.25':
-    resolution: {integrity: sha512-b5wKwg8bT8YE3sgApIdvfWxb/tes7tpYcBVqek9fwn2l8GagdmWEo/BB6yfxBnniC681upWkY1EFA2gk6K96oA==}
+  '@eclipse-glsp/oxlint-config@2.9.0':
+    resolution: {integrity: sha512-gBSQ5sXpVgnTznwHprmVxUwTeQN68eTsDwOnmFKbnZYmS+MN2wiLYbDiIqyPSTeJT3F+gh2TaznrAhJs0187Eg==}
     peerDependencies:
       '@tony.ganchev/eslint-plugin-header': ^3.4.4
       oxlint: ^1.82.0
       oxlint-tsgolint: '>=7.0.2001'
 
-  '@eclipse-glsp/protocol@2.9.0-next.39':
-    resolution: {integrity: sha512-o8tyODLfS2zpKiTzi6rGgZWyYV6lXoE4gL/xpWvS/JgXGUVCM2WbPq/NNzsDMF/lHGZ1Du3DrYvumtgPyAdtxw==}
+  '@eclipse-glsp/protocol@2.9.0':
+    resolution: {integrity: sha512-uFTKLcGS0xu+P1k/yi/BSKFGWOLjKD9D1OPz3WyuOtZgScFcWHhlDHXE3z2U/YzVzydn1z3macWYTxtOteS/Pw==}
     peerDependencies:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
@@ -305,19 +305,19 @@ packages:
       reflect-metadata:
         optional: true
 
-  '@eclipse-glsp/sprotty@2.9.0-next.39':
-    resolution: {integrity: sha512-vfW4Dc8GHlEqpQg88Od6Q1N3koBMdx2utUfOqL5EMNG61cUwy7uSFpdhaU5YuxDDgjRPsgj8UAMLUxTfyCliFw==}
+  '@eclipse-glsp/sprotty@2.9.0':
+    resolution: {integrity: sha512-x0333JAwqtT5NyMPQNJDqGhJvpg1ZKshJjFc/sqcUt9FyFOC4l3KPJNib3mcZ73Lg9s6WIfWsKaHEsGgRE9tlg==}
     peerDependencies:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
 
-  '@eclipse-glsp/ts-config@2.9.0-next.25':
-    resolution: {integrity: sha512-9LR2RGH2rpL7s/qP2NJ8TFaRktJplfFPlB2fP+5BzGacMrpTFfbeBBqp3gdI8rxJ3LwVOr7u9mrSNK0Eg77KHw==}
+  '@eclipse-glsp/ts-config@2.9.0':
+    resolution: {integrity: sha512-tNdSjTGKhi3sZJAH2OFtLgCeaK+UISMMkRuO3yjccDhF+VjWvX6mITJeJresBva8TObDt5IqCg7y1iF/tD3Psg==}
     peerDependencies:
       typescript: '>=6.0'
 
-  '@eclipse-glsp/vitest-config@2.9.0-next.25':
-    resolution: {integrity: sha512-B68iE/d+Mxl5+rbN+kWF97h3ZscnKZ9dfErXSwuVmZuzE3wplLNbkQhxOXMlFKmCIcU79VU/B6Kn5bGfeTJBsg==}
+  '@eclipse-glsp/vitest-config@2.9.0':
+    resolution: {integrity: sha512-7hMW6ImK2JJVOlay2yqD3JkW3fntzQXG+WmgYt3dtdP91PmPOmz62TxY9z4U9x35VJXmuGPZo3gr1+ndrShgxw==}
     peerDependencies:
       '@vitest/coverage-v8': '>=4.0.0'
       vitest: '>=4.0.0'
@@ -1895,20 +1895,20 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@eclipse-glsp-examples/workflow-glsp@2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
+  '@eclipse-glsp-examples/workflow-glsp@2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
     dependencies:
-      '@eclipse-glsp/client': 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+      '@eclipse-glsp/client': 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       balloon-css: 0.5.2
       inversify: 6.2.2(reflect-metadata@0.2.2)
       reflect-metadata: 0.2.2
       snabbdom: 3.5.1
 
-  '@eclipse-glsp/cli@2.9.0-next.39': {}
+  '@eclipse-glsp/cli@2.9.0': {}
 
-  '@eclipse-glsp/client@2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
+  '@eclipse-glsp/client@2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
     dependencies:
-      '@eclipse-glsp/protocol': 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
-      '@eclipse-glsp/sprotty': 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+      '@eclipse-glsp/protocol': 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+      '@eclipse-glsp/sprotty': 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@vscode/codicons': 0.0.44
       autocompleter: 9.3.2
       file-saver: 2.0.5
@@ -1917,9 +1917,9 @@ snapshots:
       snabbdom: 3.5.1
       vscode-jsonrpc: 8.2.0
 
-  '@eclipse-glsp/config-test@2.9.0-next.25(@types/node@24.19.4)(vite@8.4.0(@types/node@24.19.4))':
+  '@eclipse-glsp/config-test@2.9.0(@types/node@24.19.4)(vite@8.4.0(@types/node@24.19.4))':
     dependencies:
-      '@eclipse-glsp/vitest-config': 2.9.0-next.25(@vitest/coverage-v8@4.1.12)(vitest@4.1.12)
+      '@eclipse-glsp/vitest-config': 2.9.0(@vitest/coverage-v8@4.1.12)(vitest@4.1.12)
       '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
       vitest: 4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.0(@types/node@24.19.4))
     transitivePeerDependencies:
@@ -1937,11 +1937,11 @@ snapshots:
       - msw
       - vite
 
-  '@eclipse-glsp/config@2.9.0-next.25(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)':
+  '@eclipse-glsp/config@2.9.0(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)':
     dependencies:
-      '@eclipse-glsp/oxfmt-config': 2.9.0-next.25(oxfmt@0.67.0)
-      '@eclipse-glsp/oxlint-config': 2.9.0-next.25(@tony.ganchev/eslint-plugin-header@3.4.4(eslint@10.16.0(supports-color@8.1.1)))(oxlint-tsgolint@7.0.2001)(oxlint@1.82.0(oxlint-tsgolint@7.0.2001))
-      '@eclipse-glsp/ts-config': 2.9.0-next.25(typescript@7.0.2)
+      '@eclipse-glsp/oxfmt-config': 2.9.0(oxfmt@0.67.0)
+      '@eclipse-glsp/oxlint-config': 2.9.0(@tony.ganchev/eslint-plugin-header@3.4.4(eslint@10.16.0(supports-color@8.1.1)))(oxlint-tsgolint@7.0.2001)(oxlint@1.82.0(oxlint-tsgolint@7.0.2001))
+      '@eclipse-glsp/ts-config': 2.9.0(typescript@7.0.2)
       '@tony.ganchev/eslint-plugin-header': 3.4.4(eslint@10.16.0(supports-color@8.1.1))
       oxfmt: 0.67.0
       oxlint: 1.82.0(oxlint-tsgolint@7.0.2001)
@@ -1953,11 +1953,11 @@ snapshots:
       - typescript
       - vite-plus
 
-  '@eclipse-glsp/dev@2.9.0-next.39(@types/node@24.19.4)(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)(vite@8.4.0(@types/node@24.19.4))':
+  '@eclipse-glsp/dev@2.9.0(@types/node@24.19.4)(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)(vite@8.4.0(@types/node@24.19.4))':
     dependencies:
-      '@eclipse-glsp/cli': 2.9.0-next.39
-      '@eclipse-glsp/config': 2.9.0-next.25(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)
-      '@eclipse-glsp/config-test': 2.9.0-next.25(@types/node@24.19.4)(vite@8.4.0(@types/node@24.19.4))
+      '@eclipse-glsp/cli': 2.9.0
+      '@eclipse-glsp/config': 2.9.0(eslint@10.16.0(supports-color@8.1.1))(typescript@7.0.2)
+      '@eclipse-glsp/config-test': 2.9.0(@types/node@24.19.4)(vite@8.4.0(@types/node@24.19.4))
     transitivePeerDependencies:
       - '@edge-runtime/vm'
       - '@opentelemetry/api'
@@ -1977,17 +1977,17 @@ snapshots:
       - vite
       - vite-plus
 
-  '@eclipse-glsp/oxfmt-config@2.9.0-next.25(oxfmt@0.67.0)':
+  '@eclipse-glsp/oxfmt-config@2.9.0(oxfmt@0.67.0)':
     dependencies:
       oxfmt: 0.67.0
 
-  '@eclipse-glsp/oxlint-config@2.9.0-next.25(@tony.ganchev/eslint-plugin-header@3.4.4(eslint@10.16.0(supports-color@8.1.1)))(oxlint-tsgolint@7.0.2001)(oxlint@1.82.0(oxlint-tsgolint@7.0.2001))':
+  '@eclipse-glsp/oxlint-config@2.9.0(@tony.ganchev/eslint-plugin-header@3.4.4(eslint@10.16.0(supports-color@8.1.1)))(oxlint-tsgolint@7.0.2001)(oxlint@1.82.0(oxlint-tsgolint@7.0.2001))':
     dependencies:
       '@tony.ganchev/eslint-plugin-header': 3.4.4(eslint@10.16.0(supports-color@8.1.1))
       oxlint: 1.82.0(oxlint-tsgolint@7.0.2001)
       oxlint-tsgolint: 7.0.2001
 
-  '@eclipse-glsp/protocol@2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
+  '@eclipse-glsp/protocol@2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
     dependencies:
       sprotty-protocol: 1.4.0
       uuid: 14.0.3
@@ -1996,9 +1996,9 @@ snapshots:
       inversify: 6.2.2(reflect-metadata@0.2.2)
       reflect-metadata: 0.2.2
 
-  '@eclipse-glsp/sprotty@2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
+  '@eclipse-glsp/sprotty@2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
     dependencies:
-      '@eclipse-glsp/protocol': 2.9.0-next.39(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+      '@eclipse-glsp/protocol': 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       autocompleter: 9.3.2
       inversify: 6.2.2(reflect-metadata@0.2.2)
       reflect-metadata: 0.2.2
@@ -2007,11 +2007,11 @@ snapshots:
       sprotty-protocol: 1.4.0
       vscode-jsonrpc: 8.2.0
 
-  '@eclipse-glsp/ts-config@2.9.0-next.25(typescript@7.0.2)':
+  '@eclipse-glsp/ts-config@2.9.0(typescript@7.0.2)':
     dependencies:
       typescript: 7.0.2
 
-  '@eclipse-glsp/vitest-config@2.9.0-next.25(@vitest/coverage-v8@4.1.12)(vitest@4.1.12)':
+  '@eclipse-glsp/vitest-config@2.9.0(@vitest/coverage-v8@4.1.12)(vitest@4.1.12)':
     dependencies:
       '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
       vitest: 4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.0(@types/node@24.19.4))
