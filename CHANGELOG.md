@@ -2,6 +2,12 @@
 
 <!-- changelog-generated-up-to: 95b63176ef58ba8b37d9907f5c81d9af462d89e2 -->
 
+## v2.10.0 - active
+
+### Changes
+
+### Potentially Breaking Changes
+
 ## [v2.9.0 - 11/12/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.9.0)
 
 ### Changes
