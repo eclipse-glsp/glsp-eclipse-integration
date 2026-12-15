@@ -1,5 +1,21 @@
 # Eclipse GLSP Eclipse Integration Changelog
 
+## [v2.9.0.javax - 15/12/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.9.0.javax)
+
+### Changes
+
+- [editor] Fix `onceModelInitialized()` never completing in `IdeActionDispatcher` [#153](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/153)
+- [editor] Fix `MessageAction` details showing up as `Optional[...]` in the error log and dialog, and map `FATAL` messages to `IStatus.ERROR` instead of `CANCEL` [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+- [editor] Return an empty `Optional` from `GLSPEditorRegistry.getGLSPServerManager` for an unknown editor id instead of throwing a `NullPointerException` [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+- [editor] Fix unencoded query parameter keys and a duplicate `/` in the editor URL [#154](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/154)
+
+### Potentially Breaking Changes
+
+- [websocket] Require diagram connections to come from pages served by the Jetty 10 IDE server and use a per-session connection token [#158](https://github.com/eclipse-glsp/glsp-eclipse-integration/pull/158)
+    - `GLSPDiagramComposite` passes the token to the diagram page as the `token` URL parameter; custom diagram pages have to append it as the `token` query parameter of their WebSocket URL, as the workflow webapp does
+    - Pages served from another origin or port can no longer connect; override `GLSPServerManager.createConfigurator` to change this policy
+- [deps] Require GLSP Java bundles at `2.9.0.javax` or later within their existing version ranges.
+
 ## [v2.8.0.javax - 01/09/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.8.0.javax)
 
 ### Changes

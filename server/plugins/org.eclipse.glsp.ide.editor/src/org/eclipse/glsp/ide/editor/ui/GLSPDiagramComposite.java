@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2020-2024 EclipseSource and others.
+ * Copyright (c) 2020-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -17,8 +17,8 @@ package org.eclipse.glsp.ide.editor.ui;
 
 import static java.util.stream.Collectors.toList;
 
-import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -64,6 +64,7 @@ import org.eclipse.glsp.server.model.GModelState;
 import org.eclipse.glsp.server.session.ClientSessionManager;
 import org.eclipse.glsp.server.types.EditorContext;
 import org.eclipse.glsp.server.types.GLSPServerException;
+import org.eclipse.glsp.server.websocket.GLSPServerEndpoint;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jface.action.IAction;
 import org.eclipse.jface.viewers.ISelection;
@@ -93,6 +94,10 @@ public class GLSPDiagramComposite implements IGotoMarker, ISelectionProvider {
     * is a {@link String}.
     */
    public static final String GLSP_CLIENT_ID = "GLSP_CLIENT_ID";
+   /**
+    * Identifies this IDE as the GLSP client application. It is not secret and authenticates nothing, see
+    * {@link org.eclipse.glsp.ide.editor.GLSPServerManager#getConnectionToken()}.
+    */
    public static final String APPLICATION_ID = UUID.randomUUID().toString();
    protected static final Logger LOGGER = LogManager.getLogger(GLSPDiagramComposite.class);
    protected static final String GLSP_CONTEXT_MENU_ID = "context-menu";
@@ -353,6 +358,8 @@ public class GLSPDiagramComposite implements IGotoMarker, ISelectionProvider {
          queryParams.put("port", "" + manager.getLocalPort());
          queryParams.put("widget", getWidgetId());
          queryParams.put("application", APPLICATION_ID);
+         manager.getConnectionToken()
+            .ifPresent(token -> queryParams.put(GLSPServerEndpoint.CONNECTION_TOKEN_PARAMETER, token));
          return createBrowserUrl(connector.getHost(), manager.getLocalPort(), getBaseUrl(), queryParams);
       }
 
@@ -364,8 +371,8 @@ public class GLSPDiagramComposite implements IGotoMarker, ISelectionProvider {
       return UrlUtils.createUrl(host, port, baseUrl, queryParams);
    }
 
-   protected String encodeParameter(final String parameter) throws UnsupportedEncodingException {
-      return URLEncoder.encode(parameter, "UTF-8");
+   protected String encodeParameter(final String parameter) {
+      return URLEncoder.encode(parameter, StandardCharsets.UTF_8);
    }
 
    protected GLSPDiagramEditorStatusBar createStatusBar(final Composite parent) {
