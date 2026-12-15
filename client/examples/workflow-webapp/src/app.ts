@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2020-2023 EclipseSource and others.
+ * Copyright (c) 2020-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -36,7 +36,9 @@ const clientId = urlParameters.client || ApplicationIdProvider.get();
 const widgetId = urlParameters.widget || clientId;
 setWidgetId(widgetId);
 
-const webSocketUrl = `ws://localhost:${port}/${id}`;
+// The server only accepts connections that pass the token it handed to this page.
+const tokenQuery = urlParameters.token ? `?token=${encodeURIComponent(urlParameters.token)}` : '';
+const webSocketUrl = `ws://localhost:${port}/${id}${tokenQuery}`;
 
 let glspClient: GLSPClient;
 let container: Container;
