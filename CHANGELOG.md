@@ -1,6 +1,6 @@
 # Eclipse GLSP Eclipse Integration Changelog
 
-## v2.9.0.javax - active
+## [v2.9.0.javax - 15/12/2026](https://github.com/eclipse-glsp/glsp-eclipse-integration/releases/tag/v2.9.0.javax)
 
 ### Changes
 
